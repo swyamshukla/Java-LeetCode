@@ -7,6 +7,15 @@ class Solution {
         int twoStep = ways(n-2,arr);
         return arr[n]=oneStep+twoStep;
     }
+    int ways(int n){
+        int[] arr=new int[n+1];
+        arr[0]=1;
+        arr[1]=1;
+        for(int i=2;i<=n;i++){
+            arr[i]=arr[i-1]+arr[i-2];
+        }
+        return arr[n];
+    }
 
 
     public int climbStairs(int n) {
@@ -14,7 +23,8 @@ class Solution {
         Arrays.fill(arr,-1);
 
 
-        return ways(n,arr);
+        // return ways(n,arr);
+        return ways(n);
         
     }
 }
