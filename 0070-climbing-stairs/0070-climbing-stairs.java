@@ -1,17 +1,20 @@
 class Solution {
-    static int ways(int n,int[] dp){
-        if(n==0|| n==1) return 1;
-        if(dp[n]!=-1) return dp[n];
-        return dp[n]=ways(n-1,dp)+ways(n-2,dp);
+    int ways(int n,int[] arr){
+        if(n==0) return 1;
+        if(n<0) return 0;
+        if(arr[n]!=-1) return arr[n];
+        int oneStep = ways(n-1,arr);
+        int twoStep = ways(n-2,arr);
+        return arr[n]=oneStep+twoStep;
     }
 
-    public int climbStairs(int n) { 
-        int[] dp = new int[n+1];
-        Arrays.fill(dp,-1);
-        dp[0]=1;
-        dp[1]=1;
-        int count = ways(n,dp);
-        return count;
 
+    public int climbStairs(int n) {
+        int[] arr = new int[n+1];
+        Arrays.fill(arr,-1);
+
+
+        return ways(n,arr);
+        
     }
 }
