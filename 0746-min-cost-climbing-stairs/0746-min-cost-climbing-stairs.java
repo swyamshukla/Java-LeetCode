@@ -1,24 +1,20 @@
 class Solution {
 
-    static int minCost(int[] cost, int idx,int[] dp){
-        if(idx==cost.length) return 0; // Reached----> out of bond
-        if(idx>=cost.length) return Integer.MAX_VALUE;
-        if(dp[idx]!=-1) return dp[idx];
+        int minCost(int[] cost,int idx,int[] dp){
 
-        int oneStep= minCost(cost,idx+1,dp);
-        int twoStep = minCost(cost,idx+2,dp);
+            if(idx==0 || idx==1) return cost[idx];
+            if(dp[idx]!=-1) return dp[idx];
+            return dp[idx]=cost[idx]+Math.min(minCost(cost,idx-1,dp),minCost(cost,idx-2,dp));
 
-        return dp[idx]=cost[idx] + Math.min(oneStep,twoStep);
+        }
 
-    }
 
     public int minCostClimbingStairs(int[] cost) {
-        int[] dp = new int[cost.length+1];
+        int length = cost.length;
+        int[] dp = new int[length];
         Arrays.fill(dp,-1);
-        
-        int first = minCost(cost,0,dp);
-        int second= minCost(cost,1,dp);
-        return Math.min(first,second);
+        return Math.min(minCost(cost,length-1,dp),minCost(cost,length-2,dp));
+
         
     }
 }
