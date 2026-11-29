@@ -31,10 +31,17 @@ class Solution {
         // int first = minCost(cost,0,dp);
         // int second= minCost(cost,1,dp);
 
-        int first = minWays(cost,cost.length-1,dp);
-        int second= minWays(cost,cost.length-2,dp);
+        // int first = minWays(cost,cost.length-1,dp);
+        // int second= minWays(cost,cost.length-2,dp);
 
-        return Math.min(first,second);
+        dp[0]=cost[0];
+        dp[1]=cost[1];
+
+        for(int i=2;i<cost.length;i++){
+            dp[i]=cost[i]+Math.min(dp[i-1],dp[i-2]);
+        }
+
+        return Math.min(dp[cost.length-1],dp[cost.length-2]);
         
     }
 }
