@@ -322,4 +322,12 @@
 | ------- |
 | [0011-container-with-most-water](https://github.com/swyamshukla/Java-LeetCode/tree/master/0011-container-with-most-water) |
 | [0767-reorganize-string](https://github.com/swyamshukla/Java-LeetCode/tree/master/0767-reorganize-string) |
+## Knapsack Problem
+|  |
+| ------- |
+| [0416-partition-equal-subset-sum](https://github.com/swyamshukla/Java-LeetCode/tree/master/0416-partition-equal-subset-sum) |
+## 0-1 Knapsack
+|  |
+| ------- |
+| [0416-partition-equal-subset-sum](https://github.com/swyamshukla/Java-LeetCode/tree/master/0416-partition-equal-subset-sum) |
 <!---LeetCode Topics End-->
